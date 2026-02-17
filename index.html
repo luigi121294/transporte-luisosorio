@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transporte Luis Osorio</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Roboto', sans-serif; background: #f2f2f2; color: #333; line-height:1.6; }
+header { text-align:center; padding:50px 20px; background: linear-gradient(135deg,#0f2027,#203a43,#2c5364); color:white; }
+header h1 { font-size:3em; margin-bottom:15px; }
+header p { font-size:1.2em; margin-bottom:25px; opacity:0.9; }
+.btn { display:inline-block; margin:10px; padding:15px 35px; font-size:18px; color:white; text-decoration:none; border-radius:10px; transition:0.3s; }
+.btn-whatsapp { background-color:#25D366; }
+.btn-pay { background-color:#009ee3; }
+.btn:hover { opacity:0.85; }
+
+section { padding:50px 20px; max-width:1000px; margin:auto; }
+section h2 { font-size:2em; margin-bottom:20px; text-align:center; }
+section p { font-size:1.1em; margin-bottom:15px; text-align:center; }
+
+.images { display:flex; justify-content:center; flex-wrap:wrap; gap:20px; margin-bottom:40px; }
+.images img { width:300px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.3); }
+
+form { background:white; padding:30px; border-radius:15px; max-width:600px; margin:auto; box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+form label { display:block; margin:15px 0 5px; font-weight:bold; }
+form input, form select { width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; }
+form button { margin-top:20px; width:100%; padding:15px; font-size:18px; background:#203a43; color:white; border:none; border-radius:10px; cursor:pointer; }
+form button:hover { opacity:0.85; }
+
+.result { margin-top:20px; font-size:1.2em; font-weight:bold; text-align:center; color:#203a43; }
+
+footer { text-align:center; padding:20px; opacity:0.7; font-size:0.9em; }
+
+@media(max-width:700px){ .images img { width:100%; } }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Transporte Luis Osorio</h1>
+    <p>Somos una empresa confiable, segura y rápida. Tu transporte en Chile con total garantía.</p>
+    <a class="btn btn-whatsapp" href="https://wa.me/56950825455" target="_blank">Contactar por WhatsApp</a>
+    <a class="btn btn-pay" href="https://mpago.la/126G8Q2" target="_blank">Pagar con Mercado Pago</a>
+</header>
+
+<section>
+    <h2>Nuestros vehículos</h2>
+    <div class="images">
+        <!-- Estas imágenes deben estar en la misma carpeta que index.html -->
+        <img src="auto.jpg" alt="Auto de transporte">
+        <img src="camioneta.jpg" alt="Camioneta de transporte">
+    </div>
+    <p>Contamos con autos y camionetas modernas para tu comodidad y seguridad.</p>
+</section>
+
+<section>
+    <h2>Reserva tu viaje</h2>
+    <form id="bookingForm">
+        <label for="date">Fecha del viaje:</label>
+        <input type="date" id="date" required>
+
+        <label for="time">Hora del viaje:</label>
+        <input type="time" id="time" required>
+
+        <label for="destination">Destino:</label>
+        <select id="destination" required>
+            <option value="">Selecciona</option>
+            <option value="Santiago" data-km="50">Santiago (50 km)</option>
+            <option value="Valparaíso" data-km="120">Valparaíso (120 km)</option>
+            <option value="Concepción" data-km="500">Concepción (500 km)</option>
+            <option value="Otra" data-km="200">Otro (200 km)</option>
+        </select>
+
+        <label for="passengers">Cantidad de pasajeros:</label>
+        <input type="number" id="passengers" min="1" max="10" value="1" required>
+
+        <button type="button" onclick="calculatePrice()">Calcular precio y enviar WhatsApp</button>
+        <div class="result" id="result"></div>
+    </form>
+</section>
+
+<script>
+const pricePerKm = 650;
+
+function calculatePrice() {
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+    const destinationSelect = document.getElementById("destination");
+    const destination = destinationSelect.value;
+    const km = destinationSelect.options[destinationSelect.selectedIndex].dataset.km;
+    const passengers = parseInt(document.getElementById("passengers").value);
+
+    if (!date || !time || !destination || passengers < 1) {
+        alert("Por favor completa todos los campos.");
+        return;
+    }
+
+    const total = km * pricePerKm * passengers;
+    document.getElementById("result").innerHTML = `El valor de tu viaje es: $${total.toLocaleString('es-CL')}`;
+
+    const message = `Hola, quiero reservar un viaje con Transporte Luis Osorio:\n\n` +
+                    `📅 Fecha: ${date}\n` +
+                    `🕒 Hora: ${time}\n` +
+                    `📍 Destino: ${destination}\n` +
+                    `👥 Pasajeros: ${passengers}\n` +
+                    `💰 Valor total: $${total.toLocaleString('es-CL')}`;
+
+    const whatsappUrl = `https://wa.me/56950825455?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, "_blank");
+}
+</script>
+
+<footer>
+    © 2026 Transporte Luis Osorio - Todos los derechos reservados
+</footer>
+
+</body>
+</html>
